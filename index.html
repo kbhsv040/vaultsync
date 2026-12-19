@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VaultSync — Agent Memory Sync for Coding Agents</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a1a; color: #e0e0f0; line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    header { text-align: center; padding: 4rem 0 3rem; }
+    h1 { font-size: 3rem; background: linear-gradient(135deg, #7c3aed, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+    .tagline { font-size: 1.4rem; color: #b0b0d0; margin-bottom: 2rem; }
+    .cta { display: inline-block; background: linear-gradient(135deg, #7c3aed, #a855f7); color: white; padding: 1rem 2.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: transform 0.2s; }
+    .cta:hover { transform: translateY(-2px); }
+    section { padding: 3rem 0; border-top: 1px solid #2a2a4a; }
+    h2 { font-size: 2rem; margin-bottom: 1.5rem; color: #c0c0e0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background: #1a1a3a; padding: 1.5rem; border-radius: 8px; border: 1px solid #2a2a4a; }
+    .card h3 { color: #a855f7; margin-bottom: 0.5rem; }
+    code { background: #1a1a3a; padding: 0.2rem 0.5rem; border-radius: 4px; color: #e0e0f0; }
+    pre { background: #1a1a3a; padding: 1rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; border: 1px solid #2a2a4a; }
+    .pricing { text-align: center; }
+    .price { font-size: 3rem; color: #a855f7; font-weight: bold; }
+    .period { color: #b0b0d0; }
+    footer { text-align: center; padding: 2rem 0; color: #8080a0; border-top: 1px solid #2a2a4a; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>VaultSync</h1>
+      <p class="tagline">Agent Memory Sync for Coding Agents — Git-native, self-hosted, no vendor lock-in.</p>
+      <a href="#pricing" class="cta">Get Started Free →</a>
+    </header>
+
+    <section>
+      <h2>The Problem</h2>
+      <p>Coding agents forget everything between sessions. You rebuild context manually. Memory formats are fragmented (OKF, MCP Memory, LoreKit — none interop). Teams need shared memory without sending data to third parties.</p>
+    </section>
+
+    <section>
+      <h2>The Solution</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Git-Native Sync</h3>
+          <p>Your vault lives in a Git repo. Agents push/pull via CLI or REST API. Full history, diffs, branches — all standard Git.</p>
+        </div>
+        <div class="card">
+          <h3>Self-Hosted</h3>
+          <p>Run on your own server. No data leaves your infrastructure. One binary, one config file, zero dependencies beyond Git and Node.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-Agent Ready</h3>
+          <p>Multiple agents (opencode, Claude Code, custom) sync to the same vault. Conflict resolution via Git merges.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How It Works</h2>
+      <pre><code># 1. Start VaultSync server
+VAULTSYNC_PORT=3100 node src/server.js
+
+# 2. Register your team (get API token)
+curl -X POST http://localhost:3100/api/tenants \
+  -d '{"name":"my-team"}'
+
+# 3. Push your vault manifests from any agent workspace
+VAULTSYNC_TOKEN=vs_xxx node cli.js push
+
+# 4. Pull latest memory in another workspace
+VAULTSYNC_TOKEN=vs_xxx node cli.js pull</code></pre>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <h2>Pricing</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <p class="period">per seat / month</p>
+          <ul style="list-style: none; margin-top: 1rem;">
+            <li>✓ Self-hosted server</li>
+            <li>✓ Unlimited local vaults</li>
+            <li>✗ Team sync (max 2 users)</li>
+          </ul>
+        </div>
+        <div class="card" style="border: 2px solid #a855f7;">
+          <h3>Team</h3>
+          <div class="price">$29</div>
+          <p class="period">per seat / month</p>
+          <ul style="list-style: none; margin-top: 1rem;">
+            <li>✓ Everything in Free</li>
+            <li>✓ Unlimited team sync</li>
+            <li>✓ Priority support</li>
+            <li>✓ Webhook integrations</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top: 2rem; color: #b0b0d0;">All plans include the full source code. No lock-in, no telemetry.</p>
+    </section>
+
+    <footer>
+      <p>VaultSync — built for agents that remember.</p>
+      <p>Contact: sync@vaultsync.local (demo) · Source: github.com/vaultsync/vaultsync</p>
+    </footer>
+  </div>
+</body>
+</html>
