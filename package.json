@@ -1,0 +1,12 @@
+{
+  "name": "vaultsync",
+  "version": "0.1.0",
+  "description": "Agent memory sync for coding agents — git-native, self-hosted",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": { "vaultsync": "./src/cli.js" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/sync.test.js"
+  }
+}
